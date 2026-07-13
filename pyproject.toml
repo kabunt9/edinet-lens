@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edinet-lens"
+version = "0.1.0"
+description = "Japanese corporate financial disclosure (EDINET), in a format you can actually use."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENCE" }
+authors = [{ name = "Kanta Todaka" }]
+keywords = ["edinet", "xbrl", "japan", "financial-statements", "data-engineering"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Software Development :: Libraries",
+]
+
+# Deliberately one dependency. A parser that drags in a 60MB numerical stack to
+# read a text file is a parser you cannot use inside a Lambda.
+dependencies = ["requests>=2.28"]
+
+[project.optional-dependencies]
+pandas = ["pandas>=2.0"]
+dev = ["pytest>=7.0", "pandas>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/kabunt9/edinet-lens"
+Issues = "https://github.com/kabunt9/edinet-lens/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edinet_lens"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# verify_live.py hits the real EDINET API and needs a key. It is not a unit test.
+addopts = "--ignore=tests/verify_live.py"
