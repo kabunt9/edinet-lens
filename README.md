@@ -189,12 +189,14 @@ terms of service prohibit it, and everything here goes through the official API.
 
 ## Install
 
+Not on PyPI yet. Install from source:
+
 ```bash
-pip install edinet-lens              # core, one dependency (requests)
-pip install 'edinet-lens[pandas]'    # + DataFrame output
+pip install git+https://github.com/kabunt9/edinet-lens
+pip install 'edinet-lens[pandas] @ git+https://github.com/kabunt9/edinet-lens'   # + DataFrame output
 ```
 
-Python 3.10+.
+Python 3.10+. One dependency (`requests`); pandas is optional.
 
 ---
 
